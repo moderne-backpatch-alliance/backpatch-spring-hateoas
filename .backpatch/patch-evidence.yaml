@@ -1,22 +1,28 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.5.6.1-backpatch-00002
+release: 1.5.6.1-backpatch-00003
 baseline: v1.5.6+backpatch.baseline
 fixes:
   - cve: CVE-2026-41006
-    upstream: https://nvd.nist.gov/vuln/detail/CVE-2026-41006
+    upstream_fix_url: https://github.com/spring-projects/spring-hateoas/commit/2c127edd741e43e6e6f06f4081af92d400209990
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41006
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-hateoas/commit/b8d3122
+    basis: adapted
     artifacts:
       - org.springframework.hateoas:spring-hateoas
     note: Carried from 1.5.6.1-backpatch-00001; ported onto 1.5.6; fixed at 1.5.6.1-backpatch-00001 (backpatch-spring-hateoas@b8d3122).
   - cve: CVE-2026-41007
-    upstream: https://nvd.nist.gov/vuln/detail/CVE-2026-41007
+    upstream_fix_url: https://github.com/spring-projects/spring-hateoas/commit/668fd3282e1c7ffc817499b4b3d85d3aa21c0c2e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41007
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-hateoas/commit/46a20a0
+    basis: backport
     artifacts:
       - org.springframework.hateoas:spring-hateoas
-    note: New in this release; ported onto 1.5.6; fixed at 1.5.6.1-backpatch-00002 (backpatch-spring-hateoas@46a20a0).
+    note: Carried from 1.5.6.1-backpatch-00002; ported onto 1.5.6; fixed at 1.5.6.1-backpatch-00002 (backpatch-spring-hateoas@46a20a0).
 tests:
-  commit: 46a20a0c998e22c9fbd5a9e3efe13c07222c5d18
-  command: mvn -B -q test -Dmaven.javadoc.skip=true -Denforcer.skip=true -Dgpg.skip=true
-  runtime: OpenJDK 1.8.0_372 (Zulu), Apache Maven 3.9.14
-  report: https://backpatch.moderne.io/maven/org/springframework/hateoas/spring-hateoas/1.5.6.1-backpatch-00002/spring-hateoas-1.5.6.1-backpatch-00002-tests.zip
+  commit: 733fab7f04a4d406bb1c3c1ade82f779adadd1a0
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: the suite of spring-hateoas at the release commit, 992 test(s) run, 0 failed, the regression tests the fix commits touched among them
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-11-03-spring-hateoas-1.5.6: a tooling update of moderne-backpatch-alliance/backpatch-spring-hateoas at v1.5.6.1-backpatch-00002, whose .backpatch/patch-evidence.yaml says what ran"
