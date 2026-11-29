@@ -229,6 +229,35 @@ class WebFluxLinkBuilderTest {
 		});
 	}
 
+	@Test // #2016
+	void ignoresForwardedHeaders() {
+
+		MockServerHttpRequest request = MockServerHttpRequest.get("http://localhost:8080/api") //
+				.header("X-Forwarded-Host", "attacker.example.com") //
+				.header("X-Forwarded-Proto", "https") //
+				.build();
+
+		WebFluxLink link = linkTo(methodOn(TestController.class).deep()).withSelfRel();
+
+		verify(request, link, result -> {
+			assertThat(result.getHref()).isEqualTo("http://localhost:8080/api/employees");
+		});
+	}
+
+	@Test // #2016
+	void ignoresForwardedHeader() {
+
+		MockServerHttpRequest request = MockServerHttpRequest.get("http://localhost:8080/api") //
+				.header("Forwarded", "host=attacker.example.com;proto=https") //
+				.build();
+
+		WebFluxLink link = linkTo(methodOn(TestController.class).deep()).withSelfRel();
+
+		verify(request, link, result -> {
+			assertThat(result.getHref()).isEqualTo("http://localhost:8080/api/employees");
+		});
+	}
+
 	@Test // #1189
 	void detectsParameterAnnotationOnInterfaceDeclarations() throws Exception {
 
