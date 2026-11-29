@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.4.5.1-backpatch-00001
+release: 1.4.5.1-backpatch-00002
 baseline: v1.4.5+backpatch.baseline
 fixes:
   - cve: CVE-2026-41006
@@ -10,12 +10,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.hateoas:spring-hateoas
-    note: New in this release; ported onto 1.4.5; fixed at 1.4.5.1-backpatch-00001 (backpatch-spring-hateoas@35fa831..6379ff8).
+    note: Carried from 1.4.5.1-backpatch-00001; ported onto 1.4.5; fixed at 1.4.5.1-backpatch-00001 (backpatch-spring-hateoas@35fa831..6379ff8).
+  - cve: CVE-2026-41007
+    upstream_fix_url: https://github.com/spring-projects/spring-hateoas/commit/668fd3282e1c7ffc817499b4b3d85d3aa21c0c2e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41007
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-hateoas/commit/2d9563a
+    basis: backport
+    artifacts:
+      - org.springframework.hateoas:spring-hateoas
+    note: New in this release; ported onto 1.4.5; fixed at 1.4.5.1-backpatch-00002 (backpatch-spring-hateoas@2d9563a).
 tests:
-  commit: 6379ff8e842ac0b0832d137dcb3d112ca21b2c5d
+  commit: 2d9563a55883ea9543faf6b8188289b20bc5b5ad
   command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: spring-hateoas-1.4.5.1-backpatch-00001-tests.zip
-  report_sha256: f7fad79d0d62d38f8ac0316c8100bd3d49145e857fd89a3bf5a16af5d68d1880
+  report: spring-hateoas-1.4.5.1-backpatch-00002-tests.zip
+  report_sha256: 5e00edbf2df13a35e413beffe53595fca788b90b7f59647338f6c0a4e430cf65
   result: pass
-  note: 981 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
+  note: 982 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
