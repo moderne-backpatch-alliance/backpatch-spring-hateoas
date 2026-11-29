@@ -40,6 +40,7 @@ import org.springframework.hateoas.mediatype.hal.SimplePojo;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
 /**
@@ -239,6 +240,17 @@ class Jackson2CollectionJsonIntegrationTest {
 		assertThat(content.getText()).isNull();
 	}
 
+	@Test // GH-2614
+	void doesNotWriteReadOnlyPropertiesOnDeserialization() {
+
+		EntityModel<UserProfile> model = mapper.readFile("read-only-property.json", EntityModel.class, UserProfile.class);
+
+		UserProfile content = model.getContent();
+
+		assertThat(content.getUsername()).isEqualTo("user");
+		assertThat(content.getRole()).isNull();
+	}
+
 	private static CollectionModel<EntityModel<SimplePojo>> setupAnnotatedPagedResources() {
 
 		List<EntityModel<SimplePojo>> content = new ArrayList<>();
@@ -268,5 +280,12 @@ class Jackson2CollectionJsonIntegrationTest {
 		public void setText(String text) {
 			this.text = text;
 		}
+	}
+
+	@Data
+	static class UserProfile {
+
+		private @Getter(onMethod = @__(@JsonProperty)) String username;
+		private @JsonProperty(access = Access.READ_ONLY) String role;
 	}
 }

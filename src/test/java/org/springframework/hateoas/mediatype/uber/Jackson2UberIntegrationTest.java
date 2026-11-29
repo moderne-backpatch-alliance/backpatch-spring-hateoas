@@ -45,6 +45,7 @@ import org.springframework.lang.Nullable;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
@@ -561,6 +562,18 @@ class Jackson2UberIntegrationTest extends AbstractJackson2MarshallingIntegration
 		assertThat(content.getName()).isNull();
 	}
 
+	@Test // GH-2614
+	void doesNotWriteReadOnlyPropertiesOnDeserialization() {
+
+		EntityModel<UserProfile> model = contextualMapper.readFile("read-only-property.json", EntityModel.class,
+				UserProfile.class);
+
+		UserProfile content = model.getContent();
+
+		assertThat(content.getUsername()).isEqualTo("user");
+		assertThat(content.getRole()).isNull();
+	}
+
 	private static CollectionModel<EntityModel<Employee>> setupAnnotatedPagedResources() {
 
 		return setupAnnotatedPagedResources(2, 4);
@@ -606,5 +619,12 @@ class Jackson2UberIntegrationTest extends AbstractJackson2MarshallingIntegration
 		public void setName(String name) {
 			this.name = name;
 		}
+	}
+
+	@Data
+	static class UserProfile {
+
+		private @Getter(onMethod = @__(@JsonProperty)) String username;
+		private @JsonProperty(access = Access.READ_ONLY) String role;
 	}
 }

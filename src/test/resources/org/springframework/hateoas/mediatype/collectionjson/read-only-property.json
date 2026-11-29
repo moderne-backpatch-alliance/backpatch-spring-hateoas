@@ -1,0 +1,12 @@
+{
+	"collection": {
+		"version": "1.0",
+		"href": "http://localhost/users",
+		"template": {
+			"data": [
+				{ "name": "username", "value": "user" },
+				{ "name": "role", "value": "ADMIN" }
+			]
+		}
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"uber": {
+		"version": "1.0",
+		"data": [
+			{
+				"name": "user",
+				"data": [
+					{ "name": "username", "value": "user" },
+					{ "name": "role", "value": "ADMIN" }
+				]
+			}
+		]
+	}
+}
